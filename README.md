@@ -22,10 +22,41 @@ Email: nataliya.trushin@uni-osnabrueck.de
 
 ## Getting Started
 1. **Install R and required packages:**
-   - Required R packages: `tidyverse`, `data.table`, `matrixTests`, `limma`, `ggrepel`, `plotly`, `RColorBrewer`, `pheatmap`, `gghighlight`, `ggvenn`, `qdap`, `Biostrings`, `writexl`, `plyr`.
+   - Tested with R 4.5.1 (Windows, x86_64) and the package versions below
+     (from `sessionInfo()`). Other recent versions are likely to work.
+
+     | Package | Version | Source |
+     |---|---|---|
+     | Biostrings | 2.76.0 | Bioconductor |
+     | dplyr | 1.1.4 | CRAN |
+     | ggplot2 | 4.0.1 | CRAN |
+     | ggrepel | 0.9.6 | CRAN |
+     | ggvenn | 0.1.19 | CRAN |
+     | gplots | 3.3.0 | CRAN |
+     | httr | 1.4.7 | CRAN |
+     | magrittr | 2.0.3 | CRAN |
+     | matrixTests | 0.2.3.1 | CRAN |
+     | patchwork | 1.3.2 | CRAN |
+     | pheatmap | 1.0.13 | CRAN |
+     | plyr | 1.8.9 | CRAN |
+     | qdap | 2.4.6 | CRAN |
+     | readr | 2.1.6 | CRAN |
+     | readxl | 1.4.5 | CRAN |
+     | scales | 1.4.0 | CRAN |
+     | svglite | 2.2.2 | CRAN |
+     | testthat | 3.3.0 | CRAN (tests only) |
+     | tidyr | 1.3.1 | CRAN |
+     | writexl | 1.5.4 | CRAN |
+     | xml2 | 1.5.0 | CRAN |
+     | yaml | 2.3.10 | CRAN |
+
    - Install with:
      ```R
-     install.packages(c('tidyverse','data.table','matrixTests','limma','ggrepel','plotly','RColorBrewer','pheatmap','gghighlight','ggvenn','qdap','Biostrings','writexl','plyr'))
+     install.packages(c("dplyr", "ggplot2", "ggrepel", "ggvenn", "gplots", "httr",
+                        "magrittr", "matrixTests", "patchwork", "pheatmap", "plyr",
+                        "qdap", "readr", "readxl", "scales", "svglite", "testthat",
+                        "tidyr", "writexl", "xml2", "yaml", "BiocManager"))
+     BiocManager::install("Biostrings")
      ```
 2. **Configure experiments:**
    - Edit `experiment_config.yaml` to add or modify experiment conditions.
