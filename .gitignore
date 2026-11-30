@@ -36,3 +36,14 @@ Perseus*
 Archive/*
 
 *.rds
+
+# Synthetic example data (included in the repository)
+!synthetic_data/**
+
+# Outputs generated from the synthetic data
+synthetic_data/*/output_*/
+synthetic_data/Venn_diagrams/
+synthetic_data/plots_*.png
+
+# Local working notes (not part of the project)
+CLAUDE.md
