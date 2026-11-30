@@ -20,7 +20,7 @@ for (f in list.files(file.path(root, "R"), pattern = "[.]R$", full.names = TRUE)
 
 config <- load_config(root)
 config$data_dir <- file.path(root, "synthetic_data")
-experiments <- c(HS = "Heat shock", H2O2 = "H₂O₂", Arsenite = "Arsenite")
+experiments <- c(HS = "Heat shock", H2O2 = "H₂O₂", Arsenite = "Arsenite", DEX = "Dexamethasone (DEX)")
 out_dir <- file.path(root, "figures")
 caption <- "Synthetic data: random values generated for demonstration; not experimental results."
 
@@ -55,14 +55,14 @@ volcanoes <- lapply(names(experiments), function(e) {
     ggplot2::theme(legend.position = "bottom") +
     ggplot2::guides(colour = ggplot2::guide_legend(nrow = 1, override.aes = list(size = 2, alpha = 1)))
 })
-fig_volcano <- patchwork::wrap_plots(volcanoes, nrow = 1) +
+fig_volcano <- patchwork::wrap_plots(volcanoes, ncol = 2) +
   patchwork::plot_annotation(
     title = "Phosphosite changes under stress (synthetic data)",
     subtitle = sprintf("Dashed lines: p = %s and %s-fold change; points beyond the axis limits are drawn at the edge",
                        s$pValue_cutoff, s$FC_cutoff),
     caption = caption
   )
-ggplot2::ggsave(file.path(out_dir, "volcano_plots.png"), fig_volcano, width = 12, height = 4.8, dpi = 150)
+ggplot2::ggsave(file.path(out_dir, "volcano_plots.png"), fig_volcano, width = 10, height = 8.5, dpi = 150)
 
 # --- Figure 2: Venn diagrams of regulated phosphosites ------------------------ #
 
@@ -82,7 +82,7 @@ venn_panel <- function(regulation) {
 fig_venn <- patchwork::wrap_plots(venn_panel("upregulated"), venn_panel("downregulated"), nrow = 1) +
   patchwork::plot_annotation(title = "Regulated phosphosites shared between stress conditions (synthetic data)",
                              caption = caption)
-ggplot2::ggsave(file.path(out_dir, "venn_phosphosites.png"), fig_venn, width = 11, height = 5.5, dpi = 150)
+ggplot2::ggsave(file.path(out_dir, "venn_phosphosites.png"), fig_venn, width = 12, height = 6, dpi = 150)
 
 # --- Figure 3: phosphosite profile of one protein ----------------------------- #
 
@@ -101,6 +101,6 @@ fig_profile <- patchwork::wrap_plots(profiles, ncol = 1) +
                              caption = caption)
 set.seed(1)  # reproducible label placement by ggrepel
 ggplot2::ggsave(file.path(out_dir, paste0("phosphoprofile_", s$profile_gene, ".png")), fig_profile,
-                width = 9, height = 7, dpi = 150)
+                width = 9, height = 9, dpi = 150)
 
 cat("Figures written to", out_dir, "\n")
