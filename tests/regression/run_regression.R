@@ -22,10 +22,15 @@ orig <- file.path(work, "original")
 refac <- file.path(work, "refactored")
 # Retried, because synchronised folders (for example OneDrive) can release
 # emptied directories with a short delay.
-for (attempt in 1:5) {
+# Remaining empty directories are removed deepest first.
+for (attempt in 1:10) {
   unlink(work, recursive = TRUE)
+  if (dir.exists(work)) {
+    dirs <- list.dirs(work, recursive = TRUE)
+    for (d in dirs[order(-nchar(dirs))]) unlink(d, recursive = TRUE)
+  }
   if (!dir.exists(work)) break
-  Sys.sleep(1)
+  Sys.sleep(2)
 }
 if (dir.exists(work)) stop("Cannot remove ", work, "; close any program that uses it.")
 dir.create(file.path(orig, "Venn_diagrams"), recursive = TRUE)
@@ -131,7 +136,12 @@ expected_differences <- list(
   venn_downregulated = "The Venn script now also produces the downregulated diagrams and tables.",
   welch = paste("Normalised branch: Welch's t-test is always used; the original chose between",
                 "Welch's and Student's t-test with a Bartlett pre-test. Significance values,",
-                "change classes and the plots that show them can therefore differ.")
+                "change classes and the plots that show them can therefore differ."),
+  normalisation = paste("Normalised branch: control intensities are divided by the control protein",
+                        "area and stress intensities by the stress protein area. The original divided",
+                        "both groups by the same ratio, so the normalisation cancelled out. Fold",
+                        "changes, significance values, change classes and all plots that show them",
+                        "differ for peptides detected in all samples.")
 )
 
 results <- data.frame(item = character(), outcome = character(), stringsAsFactors = FALSE)
@@ -203,18 +213,23 @@ cat("Normalised branch: the Bartlett pre-test of the original selected", origina
 record("norm HS output file names", identical(sort(list.files(dirname(o$dataset))), sort(list.files(dirname(r$dataset)))))
 d_o <- as.data.frame(readxl::read_excel(o$dataset))
 d_r <- as.data.frame(readxl::read_excel(r$dataset))
-test_cols <- c("Significance_new", "Change")
-record("norm HS annotated dataset, columns not affected by the test",
-       isTRUE(all.equal(d_o[setdiff(names(d_o), test_cols)], d_r[setdiff(names(d_r), test_cols)])))
-record("norm HS annotated dataset, significance and change class",
-       isTRUE(all.equal(d_o[test_cols], d_r[test_cols])), "welch")
+norm_cols <- c("FC", "logFC", "Significance_new", "Change")
+record("norm HS annotated dataset, columns not affected by normalisation or test",
+       isTRUE(all.equal(d_o[setdiff(names(d_o), norm_cols)], d_r[setdiff(names(d_r), norm_cols)])))
+# Rows not re-tested (detected only in control or only under stress) are unchanged
+unique_rows <- d_o$Detected != "In all samples"
+record("norm HS fold changes and classes of peptides detected in one group only",
+       isTRUE(all.equal(d_o[unique_rows, norm_cols], d_r[unique_rows, norm_cols], check.attributes = FALSE)))
+record("norm HS fold changes, significance and classes of peptides detected in all samples",
+       isTRUE(all.equal(d_o[!unique_rows, norm_cols], d_r[!unique_rows, norm_cols], check.attributes = FALSE)),
+       "normalisation")
 for (name in setdiff(names(o$rds), "norm_phosphoprofile.rds")) {
   record(paste("norm HS", sub("[.]rds$", "", name), "(plot content)"),
-         isTRUE(all.equal(o$rds[[name]], r$rds[[name]])), "welch")
+         isTRUE(all.equal(o$rds[[name]], r$rds[[name]])), "normalisation")
 }
-record("norm HS MT-system volcano plot (plot content)", isTRUE(all.equal(o$mt, r$mt)), "welch")
+record("norm HS MT-system volcano plot (plot content)", isTRUE(all.equal(o$mt, r$mt)), "normalisation")
 record("norm HS heatmap row clustering", isTRUE(all.equal(o$heatmap, r$heatmap)))
-record("norm HS phosphoprofile layer data", isTRUE(all.equal(o$profile$data, r$profile$data)))
+record("norm HS phosphoprofile layer data", isTRUE(all.equal(o$profile$data, r$profile$data)), "normalisation")
 record("norm HS phosphoprofile title and x-axis",
        identical(o$profile[c("title", "x_range")], r$profile[c("title", "x_range")]), "phosphoprofile")
 
