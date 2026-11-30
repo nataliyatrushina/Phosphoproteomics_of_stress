@@ -47,3 +47,9 @@ synthetic_data/plots_*.png
 
 # Local working notes (not part of the project)
 CLAUDE.md
+
+# Test fixtures (constructed test data)
+!tests/testthat/fixtures/*.csv
+
+# Working files of the regression test
+tests/regression/work/
