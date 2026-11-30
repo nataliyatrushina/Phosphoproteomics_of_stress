@@ -1,0 +1,60 @@
+Entry	Entry Name	Gene Names (primary)	Protein names	Length	Mass	Reviewed	Organism (ID)	In_Rat_SP_for_priority
+F1M4A4	KIF1A_RAT	Kif1a	Kinesin-like protein KIF1A (EC 5.6.1.3)	1707	192934	reviewed	10116	yes
+P04764	ENOA_RAT	Eno1	Alpha-enolase (EC 4.2.1.11) (2-phospho-D-glycerate hydro-lyase) (Enolase 1) (Non-neural enolase) (NNE)	434	47128	reviewed	10116	yes
+P15205	MAP1B_RAT	Map1b	Microtubule-associated protein 1B (MAP-1B) (Neuraxin) [Cleaved into: MAP1B heavy chain; MAP1 light chain LC1]	2461	269643	reviewed	10116	yes
+P16884	NFH_RAT	Nefh	Neurofilament heavy polypeptide (NF-H) (200 kDa neurofilament protein) (Neurofilament triplet H protein)	1072	115378	reviewed	10116	yes
+P68370	TBA1A_RAT	Tuba1a	Tubulin alpha-1A chain (EC 3.6.5.-) (Alpha-tubulin 1) (Tubulin alpha-1 chain) [Cleaved into: Detyrosinated tubulin alpha-1A chain]	451	50136	reviewed	10116	yes
+P82995	HS90A_RAT	Hsp90aa1	Heat shock protein HSP 90-alpha (EC 3.6.4.10) (Heat shock 86 kDa) (HSP 86) (HSP86)	733	84815	reviewed	10116	yes
+Q1JU68	EIF3A_RAT	Eif3a	Eukaryotic translation initiation factor 3 subunit A (eIF3a) (Eukaryotic translation initiation factor 3 subunit 10) (eIF-3-theta)	1354	163196	reviewed	10116	yes
+Q2PQA9	KINH_RAT	Kif5b	Kinesin-1 heavy chain (Conventional kinesin heavy chain) (Ubiquitous kinesin heavy chain) (UKHC)	963	109531	reviewed	10116	yes
+O08679	MARK2_RAT	Mark2	Serine/threonine-protein kinase MARK2 (EC 2.7.11.1) (EC 2.7.11.26) (ELKL motif kinase 1) (EMK-1) (MAP/microtubule affinity-regulating kinase 2)	722	80872	reviewed	10116	yes
+P11275	KCC2A_RAT	Camk2a	Calcium/calmodulin-dependent protein kinase type II subunit alpha (CaM kinase II subunit alpha) (CaMK-II subunit alpha) (EC 2.7.11.17)	478	54115	reviewed	10116	yes
+P13668	STMN1_RAT	Stmn1	Stathmin (Leukemia-associated phosphoprotein p18) (Metablastin) (Oncoprotein 18) (Op18) (Phosphoprotein p19) (pp19) (Pr22 protein) (Prosolin) (pp17)	149	17288	reviewed	10116	yes
+P31000	VIME_RAT	Vim	Vimentin	466	53733	reviewed	10116	yes
+P42930	HSPB1_RAT	Hspb1	Heat shock protein beta-1 (HspB1) (Heat shock 27 kDa protein) (HSP 27)	206	22893	reviewed	10116	yes
+P60711	ACTB_RAT	Actb	Actin, cytoplasmic 1 (EC 3.6.4.-) (Beta-actin) [Cleaved into: Actin, cytoplasmic 1, N-terminally processed]	375	41737	reviewed	10116	yes
+P63018	HSP7C_RAT	Hspa8	Heat shock cognate 71 kDa protein (EC 3.6.4.10) (Heat shock 70 kDa protein 8)	646	70871	reviewed	10116	yes
+Q3KR59	UBP10_RAT	Usp10	Ubiquitin carboxyl-terminal hydrolase 10 (EC 3.4.19.12) (Deubiquitinating enzyme 10) (Ubiquitin thioesterase 10) (Ubiquitin-specific-processing protease 10)	794	87311	reviewed	10116	yes
+Q4QRB4	TBB3_RAT	Tubb3	Tubulin beta-3 chain (Neuron-specific class III beta-tubulin)	450	50419	reviewed	10116	yes
+Q5M7W5	MAP4_RAT	Map4	Microtubule-associated protein 4 (MAP-4)	1057	110301	reviewed	10116	yes
+Q5M9G3	CAPR1_RAT	Caprin1	Caprin-1 (Cytoplasmic activation- and proliferation-associated protein 1) (GPI-anchored protein p137) (GPI-p137) (p137GPI) (RNA granule protein 105)	707	78121	reviewed	10116	yes
+Q5XI81	FXR1_RAT	Fxr1	RNA-binding protein FXR1 (FMR1 autosomal homolog 1)	568	63947	reviewed	10116	yes
+Q5XIF6	TBA4A_RAT	Tuba4a	Tubulin alpha-4A chain (EC 3.6.5.-) (Alpha-tubulin 4) (Tubulin alpha-4 chain)	448	49924	reviewed	10116	yes
+Q5XIT1	MARE3_RAT	Mapre3	Microtubule-associated protein RP/EB family member 3 (EB1 protein family member 3) (EBF3) (End-binding protein 3) (EB3) (RP3)	281	31966	reviewed	10116	yes
+Q62871	DC1I2_RAT	Dync1i2	Cytoplasmic dynein 1 intermediate chain 2 (Cytoplasmic dynein intermediate chain 2) (Dynein intermediate chain 2, cytosolic) (DH IC-2)	638	71178	reviewed	10116	yes
+Q80WE1	FMR1_RAT	Fmr1	Fragile X messenger ribonucleoprotein 1 (Fragile X messenger ribonucleoprotein) (FMRP)	593	66780	reviewed	10116	yes
+Q99JD4	CLAP2_RAT	Clasp2	CLIP-associating protein 2 (Cytoplasmic linker-associated protein 2)	1286	140638	reviewed	10116	yes
+B2RYN7	SPAST_RAT	Spast	Spastin (EC 5.6.1.1)	581	63022	reviewed	10116	yes
+O35147	BAD_RAT	Bad	Bcl2-associated agonist of cell death (BAD) (Bcl-2-binding component 6) (Bcl-xL/Bcl-2-associated death promoter) (Bcl2 antagonist of cell death)	205	22228	reviewed	10116	yes
+P19332	TAU_RAT	Mapt	Microtubule-associated protein tau (Neurofibrillary tangle protein) (Paired helical filament-tau) (PHF-tau)	752	78564	reviewed	10116	yes
+P21818	STMN2_RAT	Stmn2	Stathmin-2 (Superior cervical ganglion-10 protein) (Protein SCG10)	179	20756	reviewed	10116	yes
+P83888	TBG1_RAT	Tubg1	Tubulin gamma-1 chain (Gamma-1-tubulin) (Gamma-tubulin complex component 1) (GCP-1)	451	51101	reviewed	10116	yes
+P04256	ROA1_RAT	Hnrnpa1	Heterogeneous nuclear ribonucleoprotein A1 (hnRNP A1) (Helix-destabilizing protein) (HDP) (Single-strand RNA-binding protein) (hnRNP core protein A1) [Cleaved into: Heterogeneous nuclear ribonucleoprotein A1, N-terminally processed]	320	34212	reviewed	10116	yes
+P04797	G3P_RAT	Gapdh	Glyceraldehyde-3-phosphate dehydrogenase (GAPDH) (EC 1.2.1.12) (38 kDa BFA-dependent ADP-ribosylation substrate) (BARS-38) (Peptidyl-cysteine S-nitrosylase GAPDH) (EC 2.6.99.-)	333	35828	reviewed	10116	yes
+P09951	SYN1_RAT	Syn1	Synapsin-1 (Synapsin I)	704	73988	reviewed	10116	yes
+P38650	DYHC1_RAT	Dync1h1	Cytoplasmic dynein 1 heavy chain 1 (Cytoplasmic dynein heavy chain 1) (Dynein heavy chain, cytosolic) (MAP 1C)	4644	532252	reviewed	10116	yes
+P69897	TBB5_RAT	Tubb5	Tubulin beta-5 chain	444	49671	reviewed	10116	yes
+Q66HR2	MARE1_RAT	Mapre1	Microtubule-associated protein RP/EB family member 1 (APC-binding protein EB1) (End-binding protein 1) (EB1)	268	30004	reviewed	10116	yes
+Q6E0V2	KTNA1_RAT	Katna1	Katanin p60 ATPase-containing subunit A1 (Katanin p60 subunit A1) (EC 5.6.1.1) (p60 katanin)	491	55844	reviewed	10116	yes
+Q9EPH8	PABP1_RAT	Pabpc1	Polyadenylate-binding protein 1 (PABP-1) (Poly(A)-binding protein 1)	636	70701	reviewed	10116	yes
+P11980	KPYM_RAT	Pkm	Pyruvate kinase PKM (EC 2.7.1.40) (Pyruvate kinase muscle isozyme) (Threonine-protein kinase PKM2) (EC 2.7.11.1) (Tyrosine-protein kinase PKM2) (EC 2.7.10.2)	531	57818	reviewed	10116	yes
+P12839	NFM_RAT	Nefm	Neurofilament medium polypeptide (NF-M) (160 kDa neurofilament protein) (Neurofilament 3) (Neurofilament triplet M protein)	846	95791	reviewed	10116	yes
+P15146	MTAP2_RAT	Map2	Microtubule-associated protein 2 (MAP-2)	1861	202411	reviewed	10116	yes
+P19527	NFL_RAT	Nefl	Neurofilament light polypeptide (NF-L) (68 kDa neurofilament protein) (Neurofilament triplet L protein)	542	61335	reviewed	10116	yes
+P34926	MAP1A_RAT	Map1a	Microtubule-associated protein 1A (MAP-1A) [Cleaved into: MAP1A heavy chain; MAP1 light chain LC2]	2774	299531	reviewed	10116	yes
+P62961	YBOX1_RAT	Ybx1	Y-box-binding protein 1 (YB-1) (Enhancer factor I subunit A) (EFI-A) (Nuclease-sensitive element-binding protein 1) (Y-box transcription factor)	322	35730	reviewed	10116	yes
+Q63560	MAP6_RAT	Map6	Microtubule-associated protein 6 (MAP-6) (145-kDa STOP) (STOP145) (Stable tubule-only polypeptide) (STOP)	952	100485	reviewed	10116	yes
+Q9JHU6	STMN3_RAT	Stmn3	Stathmin-3 (SCG10-like protein)	180	20895	reviewed	10116	yes
+F1LNR1	F1LNR1_RAT	Clasp1	Cytoplasmic linker associated protein 1	1488	163908	unreviewed	10116	no
+Q9ET50	Q9ET50_RAT	Stau1	Double-stranded RNA-binding protein Staufen homolog 1	495	54802	unreviewed	10116	no
+A0A8I5ZVG2	A0A8I5ZVG2_RAT	Ctnnd1	Catenin delta 1	938	104893	unreviewed	10116	no
+D4ADE8	D4ADE8_RAT	Ddx3x	RNA helicase (EC 3.6.4.13)	662	73145	unreviewed	10116	no
+D3Z8L5	D3Z8L5_RAT	Pum1	Pumilio homolog 1	1188	126502	unreviewed	10116	no
+A0A8I6AQH6	A0A8I6AQH6_RAT	Tia1	Cytotoxic granule associated RNA binding protein TIA1 (RNA-binding protein TIA-1) (T-cell-restricted intracellular antigen-1)	387	42884	unreviewed	10116	no
+D3ZYS7	D3ZYS7_RAT	G3bp1	Ras GTPase-activating protein-binding protein 1 (EC 3.6.4.12) (EC 3.6.4.13)	465	51787	unreviewed	10116	no
+Q5BJN3	Q5BJN3_RAT	Tial1	Nucleolysin TIAR (TIA-1-related protein)	392	43389	unreviewed	10116	no
+A0ABK0LFP9	A0ABK0LFP9_RAT	Ahnak	AHNAK nucleoprotein	5678	606108	unreviewed	10116	no
+A0ABK0L9L9	A0ABK0L9L9_RAT	Map7	Microtubule-associated protein 7	745	84206	unreviewed	10116	no
+A0A0G2JYE0	A0A0G2JYE0_RAT	Atxn2l	Ataxin 2-like	1096	115342	unreviewed	10116	no
+A0A8I6A2Y2	A0A8I6A2Y2_RAT	Srrm2	Serine/arginine repetitive matrix 2	2707	295882	unreviewed	10116	no
+A0A8I6ABI3	A0A8I6ABI3_RAT	G3bp2	Ras GTPase-activating protein-binding protein 2 (GAP SH3 domain-binding protein 2)	449	50770	unreviewed	10116	no
