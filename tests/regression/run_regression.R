@@ -29,6 +29,12 @@ for (attempt in 1:10) {
     dirs <- list.dirs(work, recursive = TRUE)
     for (d in dirs[order(-nchar(dirs))]) unlink(d, recursive = TRUE)
   }
+  # On Windows, unlink() can leave empty directories in synchronised folders;
+  # the system command removes them reliably.
+  if (dir.exists(work) && .Platform$OS.type == "windows") {
+    system2("cmd", c("/c", "rmdir", "/s", "/q", shQuote(normalizePath(work, winslash = "\\"))),
+            stdout = FALSE, stderr = FALSE)
+  }
   if (!dir.exists(work)) break
   Sys.sleep(2)
 }
@@ -36,7 +42,7 @@ if (dir.exists(work)) stop("Cannot remove ", work, "; close any program that use
 dir.create(file.path(orig, "Venn_diagrams"), recursive = TRUE)
 dir.create(refac, recursive = TRUE)
 
-conditions <- c(HS = "HS_phosph", H2O2 = "H2O2_phosph", Arsenite = "Arsenite_phosph")
+conditions <- c(HS = "HS_phosph", H2O2 = "H2O2_phosph", Arsenite = "Arsenite_phosph", DEX = "DEX_phosph")
 rscript <- file.path(R.home("bin"), "Rscript")
 
 # --- Preparation ------------------------------------------------------------ #
@@ -51,13 +57,9 @@ git_show("phospho_functions.R", file.path(orig, "phospho_functions.R"))
 git_show("run_all_experiments.R", file.path(orig, "run_all_experiments.R"))
 git_show("Venn_diagrams/plot_venn_output_intersection_lists.R",
          file.path(orig, "Venn_diagrams", "plot_venn_output_intersection_lists.R"))
-git_show("experiment_config.yaml", file.path(orig, "experiment_config_full.yaml"))
-
-# The original scripts stop with an error when a configured condition has no
-# data. DEX is therefore removed from the configuration used by the original.
-cfg <- yaml::read_yaml(file.path(orig, "experiment_config_full.yaml"))
-cfg$experiments <- cfg$experiments[names(conditions)]
-yaml::write_yaml(cfg, file.path(orig, "experiment_config.yaml"))
+git_show("experiment_config.yaml", file.path(orig, "experiment_config.yaml"))
+cfg <- yaml::read_yaml(file.path(orig, "experiment_config.yaml"))
+stopifnot(setequal(names(cfg$experiments), names(conditions)))
 
 # Identical copies of the synthetic input data for both runs
 for (dest in c(orig, refac)) {
@@ -150,6 +152,8 @@ record <- function(item, same, expected_key = NULL) {
   results[nrow(results) + 1, ] <<- list(item, outcome)
 }
 md5 <- function(f) unname(tools::md5sum(f))
+# all.equal() warns when compared vectors differ in length; the result is still FALSE
+quiet_all_equal <- function(...) suppressWarnings(all.equal(...))
 
 s_orig <- readRDS(file.path(work, "summary_original.rds"))
 s_ref <- readRDS(file.path(work, "summary_refactored.rds"))
@@ -165,15 +169,15 @@ for (e in names(conditions)) {
   out_r <- dirname(r$dataset)
   record(paste(e, "output file names"), identical(sort(list.files(out_o)), sort(list.files(out_r))))
   record(paste(e, "annotated dataset (xlsx)"),
-         isTRUE(all.equal(as.data.frame(readxl::read_excel(o$dataset)), as.data.frame(readxl::read_excel(r$dataset)))))
+         isTRUE(quiet_all_equal(as.data.frame(readxl::read_excel(o$dataset)), as.data.frame(readxl::read_excel(r$dataset)))))
   for (name in names(o$rds)) {
     if (name == "not_norm_phosphoprofile.rds") next
-    record(paste(e, sub("[.]rds$", "", name), "(plot content)"), isTRUE(all.equal(o$rds[[name]], r$rds[[name]])))
+    record(paste(e, sub("[.]rds$", "", name), "(plot content)"), isTRUE(quiet_all_equal(o$rds[[name]], r$rds[[name]])))
   }
-  record(paste(e, "MT-system volcano plot (plot content)"), isTRUE(all.equal(o$mt, r$mt)))
-  record(paste(e, "heatmap row clustering"), isTRUE(all.equal(o$heatmap, r$heatmap)))
+  record(paste(e, "MT-system volcano plot (plot content)"), isTRUE(quiet_all_equal(o$mt, r$mt)))
+  record(paste(e, "heatmap row clustering"), isTRUE(quiet_all_equal(o$heatmap, r$heatmap)))
   # Profile: data must be identical; title and x-axis range are intended changes
-  record(paste(e, "phosphoprofile layer data"), isTRUE(all.equal(o$profile$data, r$profile$data)))
+  record(paste(e, "phosphoprofile layer data"), isTRUE(quiet_all_equal(o$profile$data, r$profile$data)))
   record(paste(e, "phosphoprofile title and x-axis"),
          identical(o$profile[c("title", "x_range")], r$profile[c("title", "x_range")]), "phosphoprofile")
 }
@@ -189,7 +193,7 @@ venn_o <- file.path(orig, "Venn_diagrams")
 venn_r <- file.path(refac, "Venn_diagrams")
 for (f in c("Intersections_SG_genes_upregulated.xlsx", "intersections_all_genes_upregulated.xlsx")) {
   record(paste("Venn table", f),
-         isTRUE(all.equal(as.data.frame(readxl::read_excel(file.path(venn_o, f))),
+         isTRUE(quiet_all_equal(as.data.frame(readxl::read_excel(file.path(venn_o, f))),
                           as.data.frame(readxl::read_excel(file.path(venn_r, f))))))
 }
 for (f in c("plot_venn_SG_upregulated.png", "plot_venn_all_upregulated.png")) {
@@ -215,21 +219,21 @@ d_o <- as.data.frame(readxl::read_excel(o$dataset))
 d_r <- as.data.frame(readxl::read_excel(r$dataset))
 norm_cols <- c("FC", "logFC", "Significance_new", "Change")
 record("norm HS annotated dataset, columns not affected by normalisation or test",
-       isTRUE(all.equal(d_o[setdiff(names(d_o), norm_cols)], d_r[setdiff(names(d_r), norm_cols)])))
+       isTRUE(quiet_all_equal(d_o[setdiff(names(d_o), norm_cols)], d_r[setdiff(names(d_r), norm_cols)])))
 # Rows not re-tested (detected only in control or only under stress) are unchanged
 unique_rows <- d_o$Detected != "In all samples"
 record("norm HS fold changes and classes of peptides detected in one group only",
-       isTRUE(all.equal(d_o[unique_rows, norm_cols], d_r[unique_rows, norm_cols], check.attributes = FALSE)))
+       isTRUE(quiet_all_equal(d_o[unique_rows, norm_cols], d_r[unique_rows, norm_cols], check.attributes = FALSE)))
 record("norm HS fold changes, significance and classes of peptides detected in all samples",
-       isTRUE(all.equal(d_o[!unique_rows, norm_cols], d_r[!unique_rows, norm_cols], check.attributes = FALSE)),
+       isTRUE(quiet_all_equal(d_o[!unique_rows, norm_cols], d_r[!unique_rows, norm_cols], check.attributes = FALSE)),
        "normalisation")
 for (name in setdiff(names(o$rds), "norm_phosphoprofile.rds")) {
   record(paste("norm HS", sub("[.]rds$", "", name), "(plot content)"),
-         isTRUE(all.equal(o$rds[[name]], r$rds[[name]])), "normalisation")
+         isTRUE(quiet_all_equal(o$rds[[name]], r$rds[[name]])), "normalisation")
 }
-record("norm HS MT-system volcano plot (plot content)", isTRUE(all.equal(o$mt, r$mt)), "normalisation")
-record("norm HS heatmap row clustering", isTRUE(all.equal(o$heatmap, r$heatmap)))
-record("norm HS phosphoprofile layer data", isTRUE(all.equal(o$profile$data, r$profile$data)), "normalisation")
+record("norm HS MT-system volcano plot (plot content)", isTRUE(quiet_all_equal(o$mt, r$mt)), "normalisation")
+record("norm HS heatmap row clustering", isTRUE(quiet_all_equal(o$heatmap, r$heatmap)))
+record("norm HS phosphoprofile layer data", isTRUE(quiet_all_equal(o$profile$data, r$profile$data)), "normalisation")
 record("norm HS phosphoprofile title and x-axis",
        identical(o$profile[c("title", "x_range")], r$profile[c("title", "x_range")]), "phosphoprofile")
 

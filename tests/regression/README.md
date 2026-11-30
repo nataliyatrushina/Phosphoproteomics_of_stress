@@ -18,13 +18,12 @@ which is ignored by git. The script exits with an error if any unexpected
 difference is found.
 
 The original code runs unchanged, except that calls to `setwd()` (which
-requires RStudio) and `install.packages()` are skipped. DEX is removed from the
-configuration used for the original code, because the original scripts stop
-with an error when a configured condition has no data.
+requires RStudio) and `install.packages()` are skipped. Both versions use the
+same configuration with all four conditions (HS, H2O2, arsenite and DEX).
 
 ## What is compared
 
-For HS, H2O2 and arsenite:
+For each of HS, H2O2, arsenite and DEX:
 
 - the names of all output files;
 - the annotated dataset (`Dataset_processesed_annotated_for_iGPS_and_KEA2_full.xlsx`);
@@ -61,7 +60,7 @@ compared.
 | Fix | Reason | Covered by |
 |---|---|---|
 | `NEWGENE_` entries of the stress-granule list now match gene names | The synthetic data contain no `NEWGENE_` genes | Unit test `test-processing.R` |
-| Conditions without data are skipped | Handled by removing DEX for the original | Run of `run_all_experiments.R` |
+| Conditions without data are skipped | All four conditions have synthetic data | Not exercised by the synthetic data |
 | `EXPERIMENT_CHOICE`, no `setwd()`, packages called by namespace | Affect how the scripts are run, not the results | Run of the refactored scripts |
 
 Other differences in behaviour: outputs of `run_all_experiments.R` and of the
