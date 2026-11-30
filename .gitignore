@@ -49,7 +49,9 @@ synthetic_data/plots_*.png
 CLAUDE.md
 
 # README figures (generated from the synthetic data by figures/make_figures.R)
+# and the workflow scheme
 !figures/*.png
+!figures/*.svg
 
 # Test fixtures (constructed test data)
 !tests/testthat/fixtures/*.csv
