@@ -35,11 +35,11 @@ set.seed(20261130)
 # --- Conditions ------------------------------------------------------------- #
 # ---------------------------------------------------------------------------- #
 
-# Folder names match `condition` in experiment_config.yaml. Only HS, H2O2 and
-# arsenite are generated; DEX stays in the configuration but has no example data.
-# Sample and group names follow the PEAKS Online export headers supplied by the
-# author for arsenite. The HS and H2O2 names follow the same pattern
-# (assumption); the pipeline locates these columns by position.
+# Folder names match `condition` in experiment_config.yaml. Sample and group
+# names follow the PEAKS Online export headers supplied by the author for
+# arsenite and DEX. The HS and H2O2 names follow the same pattern (assumption);
+# the pipeline locates these columns by position. DEX is generated last, so
+# that adding it did not change the random values of the other conditions.
 conditions <- list(
   HS = c(folder = "HS_phosph",
          ctrl_sample = "control_hs_enriched", exp_sample = "hs_enriched",
@@ -49,7 +49,10 @@ conditions <- list(
            ctrl_group = "control_H2O2", exp_group = "H2O2"),
   Arsenite = c(folder = "Arsenite_phosph",
                ctrl_sample = "control_ar_enriched", exp_sample = "arsenite_enriched",
-               ctrl_group = "control_arsenite", exp_group = "arsenite")
+               ctrl_group = "control_arsenite", exp_group = "arsenite"),
+  DEX = c(folder = "DEX_phosph",
+          ctrl_sample = "control_dex_enriched", exp_sample = "dex_enriched",
+          ctrl_group = "control_DEX", exp_group = "DEX")
 )
 
 # The author's stress-granule gene list (copied unchanged into synthetic_data/).

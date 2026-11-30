@@ -28,19 +28,20 @@ synthetic_data/
   reference/proteins_used.tsv    UniProtKB entries used
   Rat_SP_for_priority.txt        SwissProt accessions among them
   knownSG_rat_orthologs.txt      stress-granule gene list (reference list, not data)
-  HS_phosph/  H2O2_phosph/  Arsenite_phosph/
+  HS_phosph/  H2O2_phosph/  Arsenite_phosph/  DEX_phosph/
     lfq.peptides.csv
     lfq.proteins.csv
     lfq.protein-peptides.csv
     README_SYNTHETIC_DATA.txt
 ```
 
-Only heat shock (HS), H2O2 and arsenite have example data. Dexamethasone (DEX)
-remains in `experiment_config.yaml`, but the scripts skip it when its data
-folder is missing.
+All four conditions have example data: heat shock (HS), H2O2, arsenite and
+dexamethasone (DEX).
 
-The stress-granule gene list is the same reference list used in the real
-analysis. Source and citation: *to be added*.
+The stress-granule gene list is the reference list used in the real analysis:
+about 150 stress-granule-associated proteins identified by proximity-based
+mapping (Markmiller et al., 2018; Youn et al., 2018), mapped to rat orthologues
+by the author. See `docs/methods.md` for the references.
 
 ## Cases covered
 
