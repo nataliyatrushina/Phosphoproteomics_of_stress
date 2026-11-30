@@ -176,7 +176,7 @@ rstudioapi).
 ## Author
 
 Nataliya Trushina  
-Email: nataliya.trushin@uni-osnabrueck.de
+Email: [nataliya.trushina@uni-osnabrueck.de](mailto:nataliya.trushina@uni-osnabrueck.de)
 
 ## License
 
