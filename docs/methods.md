@@ -83,9 +83,9 @@ t-test on log2 normalised intensities. The examples in this repository do not
 use this option.
 
 **Protein groups.** Stress-granule proteins are defined by a list of about 150
-stress-granule-associated proteins identified by proximity-based mapping
-(Markmiller et al., 2018; Youn et al., 2018), mapped to rat orthologues by the
-author. Microtubule-system proteins (structural proteins, nucleators,
+human stress-granule-associated proteins identified by proximity-based mapping
+(Markmiller et al., 2018; Youn et al., 2018), mapped to 373 rat gene entries by
+the author. Microtubule-system proteins (structural proteins, nucleators,
 microtubule-binding, end-binding, tubulin-sequestering, severing and transport
 proteins) are identified by patterns in gene names and protein descriptions.
 

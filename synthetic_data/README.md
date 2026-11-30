@@ -39,9 +39,9 @@ All four conditions have example data: heat shock (HS), H2O2, arsenite and
 dexamethasone (DEX).
 
 The stress-granule gene list is the reference list used in the real analysis:
-about 150 stress-granule-associated proteins identified by proximity-based
-mapping (Markmiller et al., 2018; Youn et al., 2018), mapped to rat orthologues
-by the author. See `docs/methods.md` for the references.
+about 150 human stress-granule-associated proteins identified by proximity-based
+mapping (Markmiller et al., 2018; Youn et al., 2018), mapped to 373 rat gene
+entries by the author. See `docs/methods.md` for the references.
 
 ## Cases covered
 
