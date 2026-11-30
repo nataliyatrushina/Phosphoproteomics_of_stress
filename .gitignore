@@ -48,6 +48,9 @@ synthetic_data/plots_*.png
 # Local working notes (not part of the project)
 CLAUDE.md
 
+# README figures (generated from the synthetic data by figures/make_figures.R)
+!figures/*.png
+
 # Test fixtures (constructed test data)
 !tests/testthat/fixtures/*.csv
 
