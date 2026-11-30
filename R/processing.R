@@ -105,8 +105,10 @@ annotate_phosphosites <- function(dat_proc, reviewed, start_table) {
 
 # Classify detection (all samples / unique in control / unique in experiment).
 # Peptides with one or two missing values in a group are excluded by design.
-# norm_opt = "norm": intensities are normalised to protein abundance from
-# `proteome_file` and re-tested with Welch's t-test.
+# norm_opt = "norm": for peptides detected in all samples, control intensities
+# are divided by the control protein area and stress intensities by the stress
+# protein area (columns 16 and 17 of `proteome_file`); the normalised values
+# are re-tested with Welch's t-test.
 summarise_detection <- function(dat_proc_out, norm_opt, proteome_file = NULL) {
   if (norm_opt == "norm") {
 
@@ -131,16 +133,16 @@ summarise_detection <- function(dat_proc_out, norm_opt, proteome_file = NULL) {
     detected_in_all <- dplyr::filter(dat_fin, control_1 != 0 & control_2 != 0 & control_3 != 0 & exp_1 != 0 & exp_2 != 0 & exp_3 != 0)
     detected_in_all$Detected <- "In all samples"
 
-    prot_norm_factor <- detected_in_all$prot_control / detected_in_all$prot_exp
-
+    # Each group is divided by the protein abundance of the same group, so that
+    # fold changes reflect phosphorylation relative to protein abundance.
     detected_in_all <- detected_in_all %>%
       dplyr::mutate(
-        norm_control_1 = control_1 / prot_norm_factor,
-        norm_control_2 = control_2 / prot_norm_factor,
-        norm_control_3 = control_3 / prot_norm_factor,
-        norm_exp_1 = exp_1 / prot_norm_factor,
-        norm_exp_2 = exp_2 / prot_norm_factor,
-        norm_exp_3 = exp_3 / prot_norm_factor,
+        norm_control_1 = control_1 / prot_control,
+        norm_control_2 = control_2 / prot_control,
+        norm_control_3 = control_3 / prot_control,
+        norm_exp_1 = exp_1 / prot_exp,
+        norm_exp_2 = exp_2 / prot_exp,
+        norm_exp_3 = exp_3 / prot_exp,
         norm_group_control = (norm_control_1 + norm_control_2 + norm_control_3) / 3,
         norm_group_exp = (norm_exp_1 + norm_exp_2 + norm_exp_3) / 3,
         FC = norm_group_exp / norm_group_control,
