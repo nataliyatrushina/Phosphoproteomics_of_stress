@@ -81,6 +81,9 @@ run_experiment <- function(experiment_choice, config) {
     dat_proc_out = dat_proc_out,
     dat_final = dat_final,
     dat_for_plot_cut = dat_for_plot_cut,
-    dat_MT = mt_category_table(dat_for_plot_cut)
+    dat_MT = mt_category_table(dat_for_plot_cut),
+    plots = list(volcano_plot_MTsystem = p_MT_groups,
+                 phosphoprofile = plot_phosphosites,
+                 pheatmap_standard = plot_pheatmap_standard)
   ))
 }

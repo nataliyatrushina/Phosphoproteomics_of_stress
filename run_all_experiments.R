@@ -23,9 +23,10 @@ for (exp_name in setdiff(experiment_names, available)) {
   message("Skipping ", exp_name, ": no data in ", condition_dir(config, exp_name))
 }
 
+results <- list()
 for (exp_name in available) {
   cat("\nRunning experiment:", exp_name, "\n")
-  run_experiment(exp_name, config)
+  results[[exp_name]] <- run_experiment(exp_name, config)
 }
 
 # ---------------------------------------------------------------------------- #
