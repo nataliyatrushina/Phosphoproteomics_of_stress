@@ -1,4 +1,21 @@
 # Phosphoproteomics experiment configuration
+
+# Folder that contains the condition folders (for example HS_phosph/) and the reference
+# lists (Rat_SP_for_priority.txt, knownSG_rat_orthologs.txt). Relative paths are
+# relative to this file. "synthetic_data" runs the example data; use "." for
+# real PEAKS Online exports placed in the repository folder. The environment
+# variable PHOSPHO_DATA_DIR overrides this value.
+data_dir: "synthetic_data"
+
+# Analysis settings (shared by all experiments)
+settings:
+  pValue_cutoff: 0.05        # significance threshold (PEAKS p-value)
+  FC_cutoff: 2               # fold-change threshold
+  cutoff_present_sign: 60    # volcano plots: larger -10lgP values drawn at the top edge
+  cutoff_present_FC: 5       # volcano plots: x-axis limit in log2 units
+  profile_gene: "G3bp1"      # protein for the phosphosite profile and heatmap
+  profile_length: null       # x-axis limit of the profile; null = from the data
+
 experiments:
   HS:
     dir_proteomics: "HS"

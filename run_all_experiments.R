@@ -1,117 +1,56 @@
-# Script to loop through all YAML experiment conditions and run the main analysis script for each
-library(yaml)
-library(patchwork)
+# Run the main analysis for every experiment in experiment_config.yaml and
+# combine the saved plots across experiments.
+# Experiments without a data folder (for example DEX) are skipped.
+#
+# Usage (working directory = repository folder):
+#   source("run_all_experiments.R")   or   Rscript run_all_experiments.R
 
-# Load experiment config
-config <- yaml.load_file("experiment_config.yaml")
+root <- local({
+  dir <- normalizePath(getwd(), winslash = "/")
+  while (!file.exists(file.path(dir, "experiment_config.yaml"))) {
+    if (dirname(dir) == dir) stop("Run this script from the repository folder.")
+    dir <- dirname(dir)
+  }
+  dir
+})
+for (f in list.files(file.path(root, "R"), pattern = "[.]R$", full.names = TRUE)) source(f)
+
+config <- load_config(root)
 experiment_names <- names(config$experiments)
-RUN_ALL <- TRUE
 
-for (exp_name in experiment_names) {
+available <- Filter(function(e) has_data(config, e), experiment_names)
+for (exp_name in setdiff(experiment_names, available)) {
+  message("Skipping ", exp_name, ": no data in ", condition_dir(config, exp_name))
+}
+
+for (exp_name in available) {
   cat("\nRunning experiment:", exp_name, "\n")
-  # Set environment variable for experiment selection
-  # Sys.setenv(EXPERIMENT_CHOICE = exp_name)
-  # Run the main analysis script
-  source("phosphoproteomics_PEAKS_Online.R")
+  run_experiment(exp_name, config)
 }
 
 # ---------------------------------------------------------------------------- #
-
-plots <- list()
-
-for (exp_name in experiment_names) {
-  output_dir <- paste(
-    paste0(exp_name, "_phosph"),
-    "/output_",
-    formatC(pValue_cutoff, digits = 2, format = "f"),
-    "sign_",
-    FC_cutoff,
-    "fold",
-    sep = ""
-  )
-  plots[[exp_name]] <- readRDS(file.path(output_dir, paste0(norm_opt, "_volcano_plot.rds")))
-}
-
-plots_all <- patchwork::wrap_plots(plots)
-ggsave(plots_all, filename = paste("plots_volcano.png", sep = ""), width = 10, height = 8)
-
+# --- Combined plots ------------------------------------------------------------ #
 # ---------------------------------------------------------------------------- #
 
-plots <- list()
-
-for (exp_name in experiment_names) {
-  output_dir <- paste(
-    paste0(exp_name, "_phosph"),
-    "/output_",
-    formatC(pValue_cutoff, digits = 2, format = "f"),
-    "sign_",
-    FC_cutoff,
-    "fold",
-    sep = ""
-  )
-  plots[[exp_name]] <- readRDS(file.path(output_dir, paste0(norm_opt, "_volcano_plot_cut.rds")))
+# Combine the saved <norm_opt>_<name>.rds plots of all available experiments
+combine_plots <- function(name, filename, width, height, ...) {
+  plots <- list()
+  for (exp_name in available) {
+    rds <- file.path(output_dir_for(config, exp_name),
+                     paste0(config$experiments[[exp_name]]$norm_opt, "_", name, ".rds"))
+    if (file.exists(rds)) plots[[exp_name]] <- readRDS(rds)
+  }
+  if (length(plots) == 0) return(invisible(NULL))
+  plots_all <- patchwork::wrap_plots(plots, ...)
+  ggplot2::ggsave(filename = file.path(config$data_dir, filename), plot = plots_all,
+                  width = width, height = height)
+  invisible(plots_all)
 }
 
-plots_all <- patchwork::wrap_plots(plots)
-ggsave(plots_all, filename = paste("plots_volcano_cut.png", sep = ""), width = 10, height = 8)
-
-# ---------------------------------------------------------------------------- #
-
-plots <- list()
-
-for (exp_name in experiment_names) {
-  output_dir <- paste(
-    paste0(exp_name, "_phosph"),
-    "/output_",
-    formatC(pValue_cutoff, digits = 2, format = "f"),
-    "sign_",
-    FC_cutoff,
-    "fold",
-    sep = ""
-  )
-  plots[[exp_name]] <- readRDS(file.path(output_dir, paste0(norm_opt, "_volcano_plot_cut_selected.rds")))
-}
-
-plots_all <- patchwork::wrap_plots(plots)
-# ggsave(plots_all, filename = paste("plots_volcano.svg", sep = ""), width = 10, height = 8)
-ggsave(plots_all, filename = paste("plots_volcano_cut_selected.png", sep = ""), width = 10, height = 8)
-
-# ---------------------------------------------------------------------------- #
-
-plots <- list()
-
-for (exp_name in experiment_names) {
-  output_dir <- paste(
-    paste0(exp_name, "_phosph"),
-    "/output_",
-    formatC(pValue_cutoff, digits = 2, format = "f"),
-    "sign_",
-    FC_cutoff,
-    "fold",
-    sep = ""
-  )
-  plots[[exp_name]] <- readRDS(file.path(output_dir, paste0(norm_opt, "_phosphoprofile.rds")))
-}
-
-plots_all <- patchwork::wrap_plots(plots, ncol = 1)
-ggsave(plots_all, filename = paste("plots_selected_phosphoprofile.png", sep = ""), width = 8, height = 8)
-
-# ---------------------------------------------------------------------------- #
-
-plots <- list()
-
-for (exp_name in experiment_names) {
-  output_dir <- paste(
-    paste0(exp_name, "_phosph"),
-    "/output_",
-    formatC(pValue_cutoff, digits = 2, format = "f"),
-    "sign_",
-    FC_cutoff,
-    "fold",
-    sep = ""
-  )
-  plots[[exp_name]] <- readRDS(file.path(output_dir, paste0(norm_opt, "_volcano_plot_cut_G3bp1.rds")))
-}
-
-plots_all <- patchwork::wrap_plots(plots)
-ggsave(plots_all, filename = paste("plots_volcano_cut_G3bp1.png", sep = ""), width = 10, height = 8)
+combine_plots("volcano_plot", "plots_volcano.png", width = 10, height = 8)
+combine_plots("volcano_plot_cut", "plots_volcano_cut.png", width = 10, height = 8)
+combine_plots("volcano_plot_cut_selected", "plots_volcano_cut_selected.png", width = 10, height = 8)
+combine_plots("phosphoprofile", "plots_selected_phosphoprofile.png", width = 8, height = 8, ncol = 1)
+combine_plots(paste0("volcano_plot_cut_", config$settings$profile_gene),
+              paste0("plots_volcano_cut_", config$settings$profile_gene, ".png"),
+              width = 10, height = 8)
