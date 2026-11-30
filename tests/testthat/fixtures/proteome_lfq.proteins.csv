@@ -1,0 +1,3 @@
+"Protein Group","Top","Accession","Gene","Significance","Coverage (%)","#Peptides","#Unique","control_1 Area","control_2 Area","control_3 Area","exp_1 Area","exp_2 Area","exp_3 Area","Sample Profile (Ratio)","control Area","exp Area","Avg. Mass","Description","Data_type"
+1,TRUE,"TEST1|TEST1_RAT","Test1",20,30,5,5,1000,1000,1000,2000,2000,2000,"0.50:0.50:0.50:1.00:1.00:1.00",1000,2000,50000,"Test protein 1 OS=Rattus norvegicus OX=10116 GN=Test1","synthetic"
+2,TRUE,"TEST2|TEST2_RAT","Test2",20,30,5,5,4000,4000,4000,1000,1000,1000,"1.00:1.00:1.00:0.25:0.25:0.25",4000,1000,60000,"Test protein 2 OS=Rattus norvegicus OX=10116 GN=Test2","synthetic"
